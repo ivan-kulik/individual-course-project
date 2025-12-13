@@ -4,6 +4,15 @@ add_executable(${PROJECT_NAME}
         AppCalculator.h
 )
 
+add_library(lib_StandardCalculator
+        StandardCalculator.cpp
+)
+
+target_include_directories(lib_StandardCalculator
+        PUBLIC
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
+)
+
 target_link_libraries(${PROJECT_NAME}
         PUBLIC
             spdlog::spdlog
@@ -12,3 +21,13 @@ target_link_libraries(${PROJECT_NAME}
 target_compile_definitions(${PROJECT_NAME}
         PRIVATE
             SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE)
+
+target_link_libraries(${PROJECT_NAME}
+        PRIVATE
+            lib_StandardCalculator
+)
+
+target_include_directories(${PROJECT_NAME}
+        PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}
+)
