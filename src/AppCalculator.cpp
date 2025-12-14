@@ -28,17 +28,17 @@ void AppCalculator::showMenu() {
     std::cout << "\n==============================\n";
     std::cout << "        Calculator Menu       \n";
     std::cout << "==============================\n";
-    std::cout << "1. Standard Calculator\n";
+    std::cout << "1. Standard Calculator Mode\n";
     std::cout << "0. Exit\n";
     std::cout << "------------------------------\n";
-    std::cout << "Select option: ";
+    std::cout << "Select an option: ";
 }
 
 void AppCalculator::runStandardCalculator() {
     StandardCalculator calculator;
     std::string expression;
 
-    std::cout << "\n--- Standard Calculator ---\n";
+    std::cout << "\n--- Standard Calculator Mode---\n";
     std::cout << "Enter arithmetic expression. You can use: +, -, *, /, ^, (, ). (empty line to return to menu)\n";
 
     while (true) {
