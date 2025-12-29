@@ -152,10 +152,17 @@ bool AppCalculator::handleCommandLineArguments(int argc, char* argv[]) {
     const std::string firstArgument = argv[1];
 
     if (firstArgument == "--help") {
-        std::cout << "Calculator usage:\n";
-        std::cout << "  --help                Show this help message\n";
-        std::cout << "  --standard            Run standard calculator mode\n";
-        std::cout << "  --expr \"expression\"   Calculate expression and exit\n";
+        std::cout << "  --help\n";
+        std::cout << "  --standard\n";
+        std::cout << "  --expr \"expression\"\n";
+        std::cout << "  --binary-tree\n";
+        std::cout << "  --binary-tree \"a,b,c,...\"\n";
+        std::cout << "  --binary-tree \"a,b,c,...\" <function>\n\n";
+        std::cout << "Binary tree functions:\n";
+        std::cout << "1. getLevelsCount\n";
+        std::cout << "2. GetLongestBranchLength\n";
+        std::cout << "3. getDiameter\n";
+        std::cout << "4. IsBalanced\n";
         return true;
     }
 
