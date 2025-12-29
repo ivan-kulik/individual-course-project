@@ -6,6 +6,7 @@ add_executable(${PROJECT_NAME}
 
 add_library(lib_StandardCalculator
         StandardCalculator.cpp
+        BinaryTreeCalculator.cpp
 )
 
 target_include_directories(lib_StandardCalculator
