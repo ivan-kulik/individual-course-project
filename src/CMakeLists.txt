@@ -6,10 +6,18 @@ add_executable(${PROJECT_NAME}
 
 add_library(lib_StandardCalculator
         StandardCalculator.cpp
+)
+
+add_library(lib_BinaryTreeCalculator
         BinaryTreeCalculator.cpp
 )
 
 target_include_directories(lib_StandardCalculator
+        PUBLIC
+            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
+)
+
+target_include_directories(lib_BinaryTreeCalculator
         PUBLIC
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
 )
@@ -26,6 +34,7 @@ target_compile_definitions(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
         PRIVATE
             lib_StandardCalculator
+            lib_BinaryTreeCalculator
 )
 
 target_include_directories(${PROJECT_NAME}
