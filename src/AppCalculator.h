@@ -7,7 +7,11 @@ private:
     AppCalculator();
 
     static void showMenu();
+
     static void runStandardCalculator();
+
+    static void runBinaryTreeCalculator();
+
     static bool handleCommandLineArguments(int argc, char* argv[]);
 
 public:

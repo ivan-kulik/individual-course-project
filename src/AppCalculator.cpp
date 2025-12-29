@@ -1,7 +1,8 @@
 #include <spdlog/spdlog.h>
 #include <iostream>
 #include "AppCalculator.h"
-#include "../include/StandardCalculator.h"
+#include "BinaryTreeCalculator.h"
+#include "StandardCalculator.h"
 
 AppCalculator* AppCalculator::instance = nullptr;
 
@@ -29,13 +30,14 @@ void AppCalculator::showMenu() {
     std::cout << "        Calculator Menu       \n";
     std::cout << "==============================\n";
     std::cout << "1. Standard Calculator Mode\n";
+    std::cout << "2. Binary Tree Calculator Mode\n";
     std::cout << "0. Exit\n";
     std::cout << "------------------------------\n";
     std::cout << "Select an option: ";
 }
 
 void AppCalculator::runStandardCalculator() {
-    StandardCalculator calculator;
+    StandardCalculator standardCalculator;
     std::string expression;
 
     std::cout << "\n--- Standard Calculator Mode---\n";
@@ -48,11 +50,96 @@ void AppCalculator::runStandardCalculator() {
         }
 
         try {
-            const double result = calculator.CalculateExpression(expression);
+            const double result = standardCalculator.CalculateExpression(expression);
             std::cout << result << std::endl;
         } catch (const std::exception& ex) {
             std::cout << "Error: " << ex.what() << std::endl;
             spdlog::error(fmt::format("Calculation error: {}", ex.what()));
+        }
+    }
+}
+
+void AppCalculator::runBinaryTreeCalculator() {
+    std::cout << "\n--- Binary Tree Calculator Mode ---\n";
+    std::cout << "Enter integers separated by commas (empty line to return to menu)\n";
+
+    while (true) {
+        std::cout << "> ";
+        std::string line;
+        if (!std::getline(std::cin, line) || line.empty()) {
+            break;
+        }
+
+        std::vector<int> values;
+        std::stringstream ss(line);
+        std::string token;
+
+        try {
+            while (std::getline(ss, token, ',')) {
+                values.push_back(std::stoi(token));
+            }
+        } catch (const std::exception&) {
+            std::cout << "Invalid input format. Please enter integers separated by commas.\n";
+            spdlog::warn("BinaryTreeCalculator input parsing error.");
+            continue;
+        }
+
+        BinaryTreeCalculator binaryTreeCalc;
+
+        binaryTreeCalc.binaryTree.BuildFromArray(values);
+
+        bool backToInput = false;
+        bool backToMainMenu = false;
+
+        while (!backToInput && !backToMainMenu) {
+            std::cout << "\n==============================\n";
+            std::cout << "    Binary Calculator Menu    \n";
+            std::cout << "==============================\n";
+            std::cout << "1. Levels count\n";
+            std::cout << "2. Longest branch length\n";
+            std::cout << "3. Tree diameter\n";
+            std::cout << "4. Is tree balanced\n";
+            std::cout << "5. Enter new numbers (create new binary tree)\n";
+            std::cout << "0. Back to main menu\n";
+            std::cout << "------------------------------\n";
+            std::cout << "Select an option: ";
+
+            int choice;
+            std::cin >> choice;
+
+            if (std::cin.fail()) {
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::cout << "Invalid input.\n";
+                continue;
+            }
+
+            switch (choice) {
+                case 1:
+                    std::cout << "Levels count: " << binaryTreeCalc.getLevelsCount() << "\n";
+                    break;
+                case 2:
+                    std::cout << "Longest branch length: " << binaryTreeCalc.GetLongestBranchLength() << "\n";
+                    break;
+                case 3:
+                    std::cout << "Tree diameter: " << binaryTreeCalc.getDiameter() << "\n";
+                    break;
+                case 4:
+                    std::cout << "Is tree balanced: "
+                              << (binaryTreeCalc.IsBalanced() ? "true" : "false") << "\n";
+                    break;
+                case 5:
+                    backToInput = true;
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "\nYou can enter a new set of numbers or press Enter to return to menu.\n";
+                    break;
+                case 0:
+                    backToMainMenu = true;
+                    break;
+                default:
+                    std::cout << "Unknown option.\n";
+                    break;
+            }
         }
     }
 }
@@ -132,12 +219,15 @@ void AppCalculator::run(int argc, char* argv[]) {
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 runStandardCalculator();
                 break;
-
+            case 2:
+                spdlog::info("Binary tree calculator mode selected.");
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                runBinaryTreeCalculator();
+                break;
             case 0:
                 spdlog::info("Exit selected.");
                 isExitRequested = true;
                 break;
-
             default:
                 std::cout << "Unknown option. Try again.\n";
                 spdlog::warn(fmt::format("Unknown menu option: {}", choice));
