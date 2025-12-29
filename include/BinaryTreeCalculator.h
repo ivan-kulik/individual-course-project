@@ -3,14 +3,13 @@
 
 class BinaryTreeCalculator {
 public:
-    BinaryTreeCalculator() = default;
+    BinaryTree binaryTree;;
+
+    BinaryTreeCalculator();
     ~BinaryTreeCalculator() = default;
 
     int getLevelsCount() const;
     int GetLongestBranchLength() const;
     int getDiameter() const;
     bool IsBalanced() const;
-
-private:
-    BinaryTree binaryTree_;
 };

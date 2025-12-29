@@ -1,20 +1,25 @@
 #include "BinaryTreeCalculator.h"
+#include "BinaryTree.cpp"
+
+BinaryTreeCalculator::BinaryTreeCalculator() {
+    this->binaryTree = BinaryTree();
+}
 
 int BinaryTreeCalculator::getLevelsCount() const {
-    return binaryTree_.countLevels(binaryTree_.root);
+    return binaryTree.countLevels(binaryTree.root);
 }
 
 int BinaryTreeCalculator::GetLongestBranchLength() const {
-    return binaryTree_.countLevels(binaryTree_.root);
+    return binaryTree.countLevels(binaryTree.root);
 }
 
 int BinaryTreeCalculator::getDiameter() const {
     int diameter = 0;
-    binaryTree_.countDiameter(binaryTree_.root, diameter);
+    binaryTree.countDiameter(binaryTree.root, diameter);
     return diameter;
 }
 
 bool BinaryTreeCalculator::IsBalanced() const {
     int height = 0;
-    return binaryTree_.checkBalanced(binaryTree_.root, height);
+    return binaryTree.checkBalanced(binaryTree.root, height);
 }
