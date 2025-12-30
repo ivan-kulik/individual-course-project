@@ -12,6 +12,8 @@ private:
 
     static void runBinaryTreeCalculator();
 
+    static void runPolynomialMode();
+
     static bool handleCommandLineArguments(int argc, char* argv[]);
 
 public:

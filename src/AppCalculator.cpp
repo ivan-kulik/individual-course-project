@@ -3,6 +3,7 @@
 #include "AppCalculator.h"
 #include "BinaryTreeCalculator.h"
 #include "StandardCalculator.h"
+#include "PolynomialCalculator.h"
 
 AppCalculator* AppCalculator::instance = nullptr;
 
@@ -31,6 +32,7 @@ void AppCalculator::showMenu() {
     std::cout << "==============================\n";
     std::cout << "1. Standard Calculator Mode\n";
     std::cout << "2. Binary Tree Calculator Mode\n";
+    std::cout << "3. Polynomial Calculator Mode\n";
     std::cout << "0. Exit\n";
     std::cout << "------------------------------\n";
     std::cout << "Select an option: ";
@@ -93,7 +95,7 @@ void AppCalculator::runBinaryTreeCalculator() {
 
         while (!backToInput && !backToMainMenu) {
             std::cout << "\n==============================\n";
-            std::cout << "    Binary Calculator Menu    \n";
+            std::cout << "   Binary Tree Calculator Menu    \n";
             std::cout << "==============================\n";
             std::cout << "1. Levels count\n";
             std::cout << "2. Longest branch length\n";
@@ -141,6 +143,42 @@ void AppCalculator::runBinaryTreeCalculator() {
                     break;
             }
         }
+    }
+}
+
+void AppCalculator::runPolynomialMode() {
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    std::cout << "\n==============================\n";
+    std::cout << "    Polynomial Calculator Menu    \n";
+    std::cout << "==============================\n";
+    std::cout << "1. Find roots\n";
+    std::cout << "2. Find min and max on segment\n";
+    std::cout << "0. Back to main menu\n";
+    std::cout << "------------------------------\n";
+    std::cout << "Select an option: ";
+
+    std::string input;
+    std::getline(std::cin, input);
+
+    PolynomialCalculator poly(input);
+
+    int op;
+    std::cin >> op;
+
+    if (op == 1) {
+        auto roots = poly.findRoots();
+        for (const auto& r : roots)
+            std::cout << r << '\n';
+    }
+    else if (op == 2) {
+        double L, R;
+        std::cout << "Enter L and R: ";
+        std::cin >> L >> R;
+
+        auto [mn, mx] = poly.findMinOrMaxOnSegment(L, R);
+        std::cout << "Minimum: " << mn << '\n';
+        std::cout << "Maximum: " << mx << '\n';
     }
 }
 
@@ -230,6 +268,11 @@ void AppCalculator::run(int argc, char* argv[]) {
                 spdlog::info("Binary tree calculator mode selected.");
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 runBinaryTreeCalculator();
+                break;
+            case 3:
+                spdlog::info("Polynomial calculator mode selected.");
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                runPolynomialMode();
                 break;
             case 0:
                 spdlog::info("Exit selected.");
